@@ -67,10 +67,13 @@ app.get("/search/:query", async function (request, response) {
     let collection = await db.collection("lessons");
     let lessons = await collection.find({}).toArray();
 
-    // the search box says search lessons, so only the lesson subject is compared
-    // the start of the subject has to match, so typing "a" finds Art but not Drama
+    // the text can appear anywhere in the subject, location, price or spaces,
+    // so typing "a" finds Art, Drama, Clapham and Hackney, not just Art
     let results = lessons.filter(function (lesson) {
-        return String(lesson.subject).toLowerCase().startsWith(searchText);
+        let fields = [lesson.subject, lesson.location, lesson.price, lesson.spaces];
+        return fields.some(function (field) {
+            return String(field).toLowerCase().includes(searchText);
+        });
     });
 
     console.log("Search for " + searchText + " found " + results.length + " lessons");

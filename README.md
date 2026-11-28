@@ -24,7 +24,7 @@ These are the four links the coursework brief asks for.
 | GET | /orders | Returns every order from the orders collection as JSON. The frontend does not use it: it is there for testing the server, and for exporting the orders collection |
 | DELETE | /orders/:id | Removes one order, using the object id in the url, and returns the result of the delete |
 | PUT | /lessons/:_id | Updates any attribute of one lesson in the lessons collection, for example { "spaces": 7 }. The frontend uses it after an order to store the new number of spaces left |
-| GET | /search/:query | Challenge task. Returns the lessons whose subject starts with the query, as JSON, for example /search/cook or /search/art. It is not case sensitive |
+| GET | /search/:query | Challenge task. Returns the lessons that contain the query anywhere in the subject, location, price or spaces, as JSON, for example /search/a or /search/cook. It is not case sensitive |
 | GET | /altlessons | Bonus task 8.4. Same as /lessons but only returns the lessons that still have spaces left, so the lessons with 0 spaces are left out |
 | POST | /altorders | Bonus task 8.5. Saves the order like /orders, but if the phone number is already in the orders collection it refuses the order with a 409 and a message instead of saving it twice |
 | GET | /enrolment/:lessonid | Returns how many spaces of that lesson have already been sold, as { "lessonId": 1, "enrolment": 3 }. It reads every order that contains the lesson and adds up the quantities |
